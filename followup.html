@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연락 약속 보드 | 보증과 수리 문의</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f4;color:#192621;font:16px/1.55 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:clamp(16px,4vw,48px)}a{color:#215c46}h1{font-size:clamp(28px,4vw,46px);margin:20px 0 0}h2{font-size:21px;margin:0 0 12px}h3{font-size:16px}.clock,.pane{background:white;border:1px solid #d0dcd4;border-radius:14px;padding:20px}.clock{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:20px 0}.clock strong{margin-right:auto}.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:start}button,select,textarea,input{font:inherit;border:1px solid #84998d;border-radius:6px;padding:8px;min-height:44px;background:white;color:inherit}button{cursor:pointer}button.primary{background:#18543e;color:white;border-color:#18543e}button:disabled{opacity:.55;cursor:default}button:focus-visible,:focus-visible{outline:3px solid #986511;outline-offset:2px}label{display:block;font-weight:650;margin:12px 0 4px}input,textarea,select{width:100%}textarea{resize:vertical}#queue{padding:0;list-style:none}#queue li{border-top:1px solid #d0dcd4;padding:12px 0}#queue button{font-weight:650}#queue p,#history li{margin:6px 0;white-space:pre-line;overflow-wrap:anywhere}#history{padding-left:22px}form{border-top:1px solid #d0dcd4;margin-top:16px;padding-top:4px}form button{margin-top:12px}#notice{font-weight:650}.muted{color:#52635a}@media(max-width:720px){.columns{grid-template-columns:1fr}}
+</style></head><body><main>
+<a href="index.html#workflow">포트폴리오의 연락 절차 보기</a><h1>보증과 수리 문의 연락 약속</h1>
+<p class="muted">가상 고객 실습입니다. 안내와 약속은 이 브라우저에 저장되며 가상 시계는 버튼으로 진행합니다.</p>
+<div class="clock"><strong id="now"></strong><button id="advance">30분 진행</button><button id="jump">다음 약속 시각으로</button></div>
+<p id="notice" role="status"></p><div class="columns">
+<section class="pane"><h2>지금 연락할 문의 <span id="count"></span></h2><ul id="queue"></ul></section>
+<section class="pane"><h2>문의 상세</h2><label for="case">가상 문의 선택</label><select id="case"></select><p id="status"></p><button id="resolve"></button>
+<form id="contact"><h3>모의 안내 기록</h3><label for="message">고객에게 안내한 내용</label><textarea id="message" required maxlength="600" rows="3"></textarea>
+<label for="next">다음 연락 약속 (한국시간)</label><input type="datetime-local" id="next"><p class="muted">진행 중인 문의에는 다음 약속을 입력하세요. 해결 후에도 후속 연락을 예약할 수 있습니다.</p>
+<button class="primary">안내 및 약속 저장</button></form><h3>안내 이력</h3><ol id="history"></ol></section></div>
+</main><script src="followup.js"></script></body></html>
